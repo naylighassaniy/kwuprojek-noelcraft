@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noel Craft — Kerajinan Ecoprint Alami dari Baturaden</title>
+  <meta name="description" content="Noel Craft adalah UMKM ecoprint dari Desa Kemutug Lor, Baturaden, Purwokerto. Menghadirkan tas jinjing, clutch, dan aksesoris handmade dari daun jati muda & pewarna alami.">
+  
+  <!-- Tipografi: Lora (Serif hangat) & Plus Jakarta Sans (Sans-serif netral) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       RESET & DASAR
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Palet Warna Earthy sesuai panduan */
+      --c-forest: #3E4A3A;        /* Hijau daun tua utama */
+      --c-moss: #4A6741;          /* Hijau daun aksen */
+      --c-earth: #6B4F3A;         /* Cokelat tanah */
+      --c-earth-soft: #8C6D53;    /* Cokelat tanah muda */
+      --c-cream: #F5F0E6;         /* Krem hangat latar utama */
+      --c-cream-soft: #FAF7F0;    /* Krem sangat terang */
+      --c-card-bg: #FCFAF6;       /* Putih tulang untuk kartu */
+      --c-border: #E3DCCF;        /* Garis tipis alami */
+      --c-text-main: #272E25;     /* Teks gelap berkarakter */
+      --c-text-muted: #5E6659;    /* Teks sekunder */
+      --c-wa: #2E6B47;            /* Aksen hijau WhatsApp selaras palette */
+      --c-wa-hover: #245437;
+
+      /* Tipografi */
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Spasi & Ukuran */
+      --container-max: 1140px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --radius-organic: 32px 12px 32px 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--c-cream);
+      color: var(--c-text-main);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--c-text-main);
+      background-color: var(--c-cream);
+      /* Tekstur alami halus berupa noise subtle tanpa gambar eksternal */
+      background-image: radial-gradient(rgba(62, 74, 58, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* ==========================================================================
+       TATA LETAK UMUM
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .section-spacing {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-earth);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1.25;
+      font-weight: 500;
+      color: var(--c-forest);
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 768px) {
+      .section-spacing {
+        padding-top: 6.5rem;
+        padding-bottom: 6.5rem;
+      }
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* ==========================================================================
+       NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(245, 240, 230, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--c-border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--c-forest);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-earth);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.75rem;
+    }
+
+    .nav-link {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--c-text-main);
+      padding: 6px 2px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--c-forest);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--c-forest);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Nav Bar Wrap */
+    @media (max-width: 640px) {
+      .nav-container {
+        height: auto;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .nav-menu {
+        gap: 1.1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .nav-link {
+        font-size: 0.875rem;
+      }
+    }
+
+    /* ==========================================================================
+       TOMBOL & CTA
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1.65rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      line-height: 1.2;
+    }
+
+    .btn-primary {
+      background-color: var(--c-forest);
+      color: #FAF8F5;
+      border: 1px solid var(--c-forest);
+      box-shadow: 0 4px 14px rgba(62, 74, 58, 0.15);
+    }
+
+    .btn-primary:hover {
+      background-color: #2F392C;
+      border-color: #2F392C;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(62, 74, 58, 0.22);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--c-forest);
+      border: 1px solid var(--c-forest);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--c-forest);
+      color: #FAF8F5;
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: 3.5rem;
+      padding-bottom: 4.5rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(107, 79, 58, 0.08);
+      border: 1px solid rgba(107, 79, 58, 0.18);
+      color: var(--c-earth);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-pill-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--c-moss);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.45rem;
+      line-height: 1.18;
+      font-weight: 500;
+      color: var(--c-forest);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--c-earth);
+    }
+
+    .hero-desc {
+      font-size: 1.0625rem;
+      line-height: 1.68;
+      color: var(--c-text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .hero-note {
+      font-size: 0.8125rem;
+      color: var(--c-text-muted);
+    }
+
+    /* Hero Image Area - Sentuhan asimetris natural agar tidak kaku */
+    .hero-media-wrapper {
+      position: relative;
+    }
+
+    .hero-media-frame {
+      position: relative;
+      background-color: var(--c-cream-soft);
+      border-radius: var(--radius-organic);
+      padding: 10px;
+      border: 1px solid var(--c-border);
+      box-shadow: 0 12px 30px rgba(62, 74, 58, 0.08);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: calc(var(--radius-lg) - 4px);
+    }
+
+    /* Ornamen label keaslian buatan tangan */
+    .hero-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 20px;
+      background-color: var(--c-card-bg);
+      border: 1px solid var(--c-border);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-badge-leaf {
+      color: var(--c-moss);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .hero-badge-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--c-forest);
+      line-height: 1.2;
+    }
+
+    .hero-badge-sub {
+      font-size: 0.72rem;
+      color: var(--c-text-muted);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3.5rem;
+      }
+      .hero-title {
+        font-size: 3.25rem;
+      }
+      .hero-media-wrapper {
+        margin-right: -10px; /* Sedikit keluar dari batas rata grid untuk kesan luwes */
+      }
+    }
+
+    /* ==========================================================================
+       TENTANG BAHAN & FILOSOFI
+       ========================================================================== */
+    .about-section {
+      background-color: var(--c-cream-soft);
+      border-top: 1px solid var(--c-border);
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .about-lead {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      line-height: 1.55;
+      color: var(--c-forest);
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .about-story {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.85rem;
+    }
+
+    .story-block {
+      background: var(--c-card-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem 1.65rem;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .story-block:hover {
+      border-color: var(--c-moss);
+      transform: translateY(-2px);
+    }
+
+    .story-number {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-style: italic;
+      color: var(--c-earth);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .story-heading {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--c-forest);
+      margin-bottom: 0.65rem;
+      line-height: 1.3;
+    }
+
+    .story-text {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--c-text-muted);
+    }
+
+    @media (min-width: 768px) {
+      .about-story {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    /* ==========================================================================
+       KATALOG PRODUK & SLIDER
+       ========================================================================== */
+    .catalog-header-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-header-wrap {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .slider-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .slider-hint {
+      font-size: 0.8125rem;
+      color: var(--c-text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .slider-arrows {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .slider-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--c-border);
+      background-color: var(--c-card-bg);
+      color: var(--c-forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(62, 74, 58, 0.06);
+    }
+
+    .slider-btn:hover {
+      background-color: var(--c-forest);
+      color: #FAF8F5;
+      border-color: var(--c-forest);
+      transform: translateY(-2px);
+    }
+
+    .catalog-slider {
+      display: flex;
+      gap: 1.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 4px 24px 4px;
+      margin-left: -4px;
+      margin-right: -4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(62, 74, 58, 0.25) transparent;
+    }
+
+    .catalog-slider::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .catalog-slider::-webkit-scrollbar-track {
+      background: rgba(62, 74, 58, 0.05);
+      border-radius: 3px;
+    }
+
+    .catalog-slider::-webkit-scrollbar-thumb {
+      background: rgba(62, 74, 58, 0.25);
+      border-radius: 3px;
+    }
+
+    .catalog-slider::-webkit-scrollbar-thumb:hover {
+      background: var(--c-moss);
+    }
+
+    .product-card {
+      background: var(--c-card-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 85%;
+      max-width: 85%;
+      scroll-snap-align: start;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 26px rgba(62, 74, 58, 0.1);
+      border-color: rgba(62, 74, 58, 0.35);
+    }
+
+    @media (min-width: 640px) {
+      .product-card {
+        flex: 0 0 calc((100% - 1.75rem) / 2);
+        max-width: calc((100% - 1.75rem) / 2);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .product-card {
+        flex: 0 0 calc((100% - (1.75rem * 2)) / 3);
+        max-width: calc((100% - (1.75rem * 2)) / 3);
+      }
+    }
+
+    .product-img-box {
+      position: relative;
+      background-color: var(--c-cream);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.025);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: rgba(252, 250, 246, 0.92);
+      border: 1px solid var(--c-border);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--c-earth);
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .product-body {
+      padding: 1.5rem 1.35rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--c-forest);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .product-material {
+      font-size: 0.875rem;
+      color: var(--c-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--c-border);
+    }
+
+    .product-price {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--c-forest);
+    }
+
+    /* Link teks elegan untuk tanya WA, bukan tombol besar */
+    .product-wa-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--c-earth);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .product-wa-link:hover {
+      color: var(--c-forest);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .product-wa-link svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .product-wa-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       WORKSHOP & EDUKASI
+       ========================================================================== */
+    .workshop-section {
+      background-color: #EFE9DD;
+      border-top: 1px solid var(--c-border);
+      border-bottom: 1px solid var(--c-border);
+      position: relative;
+    }
+
+    .workshop-card {
+      background: var(--c-card-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 1.75rem;
+      box-shadow: 0 6px 20px rgba(62, 74, 58, 0.05);
+    }
+
+    @media (min-width: 768px) {
+      .workshop-card {
+        padding: 3.5rem 3.25rem;
+        display: grid;
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 3rem;
+        align-items: center;
+      }
+    }
+
+    .workshop-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--c-forest);
+      line-height: 1.25;
+      margin-bottom: 1.15rem;
+    }
+
+    .workshop-desc {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--c-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .workshop-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .workshop-point-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--c-text-main);
+    }
+
+    .workshop-point-item span {
+      color: var(--c-moss);
+      font-size: 1.1rem;
+    }
+
+    .workshop-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .workshop-img-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--c-border);
+      background-color: var(--c-cream);
+      box-shadow: 0 6px 18px rgba(62, 74, 58, 0.08);
+    }
+
+    .workshop-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .workshop-side-note {
+      background: var(--c-cream);
+      border-left: 3px solid var(--c-earth);
+      border-radius: 4px;
+      padding: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--c-text-muted);
+      line-height: 1.6;
+    }
+
+    .workshop-side-note strong {
+      display: block;
+      color: var(--c-forest);
+      font-family: var(--font-serif);
+      margin-bottom: 0.25rem;
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       TESTIMONI
+       ========================================================================== */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .testimonial-card {
+      background: var(--c-card-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.85rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-stars {
+      color: #C78A28;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.65rem;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--c-border);
+      margin-bottom: -1rem;
+      display: block;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--c-text-main);
+      margin-bottom: 1.35rem;
+    }
+
+    .testimonial-author {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--c-cream);
+      border: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--c-earth);
+      font-size: 0.95rem;
+    }
+
+    .author-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--c-forest);
+      line-height: 1.2;
+    }
+
+    .author-city {
+      font-size: 0.8125rem;
+      color: var(--c-text-muted);
+      line-height: 1.2;
+    }
+
+    /* ==========================================================================
+       KONTAK & SOSIAL MEDIA
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--c-cream-soft);
+      border-top: 1px solid var(--c-border);
+    }
+
+    .contact-card {
+      border: 1px solid var(--c-border);
+      background-color: var(--c-card-bg);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.75rem;
+    }
+
+    @media (min-width: 840px) {
+      .contact-card {
+        padding: 3.5rem 3rem;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .contact-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--c-forest);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--c-earth);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 0.98rem;
+      color: var(--c-text-main);
+      line-height: 1.45;
+    }
+
+    .contact-value a:hover {
+      color: var(--c-moss);
+      text-decoration: underline;
+    }
+
+    .social-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: var(--c-cream);
+      padding: 1.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--c-border);
+    }
+
+    .social-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--c-forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .social-sub {
+      font-size: 0.875rem;
+      color: var(--c-text-muted);
+      margin-bottom: 1.35rem;
+      line-height: 1.5;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .social-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.95rem;
+      background: var(--c-card-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--c-forest);
+      transition: all 0.2s ease;
+    }
+
+    .social-link-item:hover {
+      border-color: var(--c-moss);
+      transform: translateX(3px);
+      background-color: #FFFFFF;
+    }
+
+    .social-link-item span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-badge {
+      font-size: 0.75rem;
+      color: var(--c-text-muted);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--c-forest);
+      color: #D9E0D6;
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+      font-size: 0.875rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-family: var(--font-serif);
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. NAVBAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo" aria-label="Noel Craft Beranda">
+        <span class="brand-name">Noel Craft</span>
+        <span class="brand-tag">Ecoprint Baturaden</span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-menu">
+          <li><a href="#produk" class="nav-link">Produk</a></li>
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li><a href="#workshop" class="nav-link">Workshop</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <span class="hero-pill-dot"></span>
+              Karya Alami Lereng Gunung Slamet
+            </div>
+            <h1 class="hero-title">
+              Motif Daun, <br><em>Cerita Tangan.</em>
+            </h1>
+            <p class="hero-desc">
+              Kerajinan ecoprint autentik dari Desa Kemutug Lor, Baturaden. Mengabadikan jejak daun jati muda dan bunga alami di atas serat katun serta sutra murni secara berkelanjutan.
+            </p>
+            <div class="hero-action">
+              <a href="https://wa.me/6285726340913?text=Halo%20Noel%20Craft,%20saya%20tertarik%20melihat%20koleksi%20dan%20memesan%20produk%20ecoprint." class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2C6.502 2 2.012 6.485 2.012 12.008c0 1.95.56 3.771 1.528 5.313L2.008 22l4.82-1.493a9.96 9.96 0 0 0 5.203 1.503c5.529 0 10.02-4.485 10.02-10.002C22.051 6.485 17.56 2 12.031 2zm5.786 14.254c-.244.686-1.42 1.31-1.968 1.393-.522.08-1.189.114-1.921-.122-.447-.145-1.02-.337-1.763-.659-3.11-1.349-5.132-4.498-5.289-4.707-.153-.207-1.26-1.677-1.26-3.2 0-1.522.798-2.27 1.082-2.583.284-.313.621-.39.828-.39.208 0 .414.002.595.011.192.01.448-.073.7.534.26.626.887 2.164.965 2.322.078.158.13.344.025.553-.103.208-.156.338-.309.52-.154.182-.325.405-.464.544-.155.155-.316.323-.136.634.18.31.802 1.321 1.722 2.14 1.183 1.053 2.18 1.378 2.49 1.534.31.155.492.13.673-.078.181-.208.777-.905.984-1.216.207-.311.414-.26.699-.155.285.104 1.809.852 2.119 1.008.31.155.518.233.595.362.077.13.077.751-.167 1.437z"/>
+                </svg>
+                Pesan via WhatsApp
+              </a>
+              <span class="hero-note">Pemesanan personal  •  Setiap motif terdapat cerita dibaliknya</span>
+            </div>
+          </div>
+
+          <div class="hero-media-wrapper">
+            <div class="hero-media-frame">
+              <img src="hero-batik.png" alt="Produk kerajinan batik dan ecoprint Noel Craft Baturaden" class="hero-img">
+            </div>
+            <div class="hero-badge">
+              <span class="hero-badge-leaf">🍃</span>
+              <div>
+                <p class="hero-badge-title">100% Pewarna Alami</p>
+                <p class="hero-badge-sub">Daun Jati & Flora Baturaden</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. TENTANG BAHAN
+         ====================================================================== -->
+    <section class="section-spacing about-section" id="tentang">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Filosofi & Bahan Baku</span>
+          <h2 class="section-title">Harmoni Alam di Tiap Serat Kain</h2>
+        </div>
+
+        <p class="about-lead">
+          Setiap produk yang lahir dari tangan pengerajin bermula dari penghargaan terhadap kekayaan flora lereng Baturaden. Kami percaya bahwa keindahan terbaik adalah yang tidak merusak bumi.
+        </p>
+
+        <div class="about-story">
+          <article class="story-block">
+            <span class="story-number">01</span>
+            <h3 class="story-heading">Daun Jati Muda & Mahkota Bunga</h3>
+            <p class="story-text">
+              Pola dan warna kami diekstraksi langsung dari getah daun jati muda yang menghasilkan warna terracotta eksotis, dipadu kelopak bunga liar musiman. Tanpa pewarna sintetis, motif yang dihasilkan selalu organik dan memiliki guratan urat daun yang presisi.
+            </p>
+          </article>
+
+          <article class="story-block">
+            <span class="story-number">02</span>
+            <h3 class="story-heading">Kain Katun Murni & Sutra Pilihan</h3>
+            <p class="story-text">
+              Kami secara khusus memilih kanvas katun bertekstur rapat dan serat sutra murni yang telah melalui proses <em>mordanting</em> alami. Dasar kain ini mampu mengunci pigmen tumbuhan dengan lembut, awet bertahun-tahun, serta tetap nyaman saat disentuh kulit.
+            </p>
+          </article>
+
+          <article class="story-block">
+            <span class="story-number">03</span>
+            <h3 class="story-heading">Sentuhan Tangan Penuh Ketelatenan</h3>
+            <p class="story-text">
+              Dikerjakan tanpa mesin cetak industri. Daun ditata helai demi helai, dikukus berjam-jam dengan teknik tradisional, lalu dijahit teliti oleh pengrajin lokal di Kemutug Lor. Proses hening ini menjamin tidak ada dua produk yang pernah sama persis.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. KATALOG PRODUK
+         ====================================================================== -->
+    <section class="section-spacing" id="produk">
+      <div class="container">
+        <div class="catalog-header-wrap">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-eyebrow">Koleksi Terpilih</span>
+            <h2 class="section-title">Katalog</h2>
+          </div>
+          <div class="slider-nav">
+            <span class="slider-hint">Geser untuk melihat koleksi</span>
+            <div class="slider-arrows">
+              <button type="button" class="slider-btn" onclick="document.getElementById('catalogSlider').scrollBy({left: -330, behavior: 'smooth'})" aria-label="Lihat produk sebelumnya">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="slider-btn" onclick="document.getElementById('catalogSlider').scrollBy({left: 330, behavior: 'smooth'})" aria-label="Lihat produk berikutnya">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-slider" id="catalogSlider">
+          <!-- Produk 1: Tote Bag -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="images/tote-bag-ecoprint.jpg" alt="Foto Tote Bag Ecoprint Noel Collection" class="product-img">
+              <span class="product-tag">Tote Bag</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Tas Jinjing Ecoprint</h3>
+              <p class="product-material">Kombinasi kain kanvas bertekstur hijau lumut dengan saku depan bermotif ecoprint daun alami, tali jinjing kokoh dan berkapasitas luas.</p>
+              <div class="product-footer">
+                <span class="product-price">Rp 130.000</span>
+                <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya%20tentang%20produk%20Tas%20Jinjing%20Ecoprint" class="product-wa-link" target="_blank" rel="noopener noreferrer">
+                  Tanya via WA
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 2: Cardigan Mix Lurik -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="images/cardigan-ecoprint-lurik.jpg" alt="Foto Cardigan Ecoprint Mix Lurik Noel Craft" class="product-img">
+              <span class="product-tag">Outerwear</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Cardigan Ecoprint Mix Lurik</h3>
+              <p class="product-material">Rompi silang tanpa lengan memadukan motif daun alami Baturaden dengan kain lurik garis tradisional Jawa yang elegan dan etnik.</p>
+              <div class="product-footer">
+                <span class="product-price">Rp 200.000</span>
+                <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya%20tentang%20produk%20Cardigan%20Ecoprint%20Mix%20Lurik" class="product-wa-link" target="_blank" rel="noopener noreferrer">
+                  Tanya via WA
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 3: Mukena Ecoprint -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="images/mukena-ecoprint.jpg" alt="Foto Mukena Ecoprint Noel Craft" class="product-img">
+              <span class="product-tag">Mukena</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Mukena Ecoprint Eksklusif</h3>
+              <p class="product-material">Set mukena katun premium yang lembut dan adem, dihiasi motif dedaunan alami Baturaden serta renda manis di tepian bawah.</p>
+              <div class="product-footer">
+                <span class="product-price">Rp 400.000</span>
+                <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya%20tentang%20produk%20Mukena%20Ecoprint%20Eksklusif" class="product-wa-link" target="_blank" rel="noopener noreferrer">
+                  Tanya via WA
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 4: Topi Ecoprint -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="images/topi-ecoprint.jpg" alt="Foto Topi Ecoprint Noel Craft" class="product-img">
+              <span class="product-tag">Bucket Hat</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Topi Ecoprint</h3>
+              <p class="product-material">Topi bucket berbahan katun alami bermotif dedaunan tropis dan daun jati khas Baturaden, nyaman serta sejuk untuk aktivitas harian.</p>
+              <div class="product-footer">
+                <span class="product-price">Rp 75.000</span>
+                <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya%20tentang%20produk%20Topi%20Ecoprint" class="product-wa-link" target="_blank" rel="noopener noreferrer">
+                  Tanya via WA
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 5: Baju Koko Ecoprint -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="images/baju-koko-ecoprint.jpg" alt="Foto Baju Koko Ecoprint Noel Craft" class="product-img">
+              <span class="product-tag">Kemeja / Koko</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Baju Koko Ecoprint</h3>
+              <p class="product-material">Kemeja lengan pendek bernuansa hijau zaitun dengan motif dedaunan alami menyeluruh dan aksen saku dada yang unik serta berkelas.</p>
+              <div class="product-footer">
+                <span class="product-price">Rp 300.000</span>
+                <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya%20tentang%20produk%20Baju%20Koko%20Ecoprint" class="product-wa-link" target="_blank" rel="noopener noreferrer">
+                  Tanya via WA
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 6: Mukena Ecoprint Motif Bunga -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="images/mukena-ecoprint-bunga.png" alt="Foto Mukena Ecoprint Motif Bunga Noel Craft" class="product-img">
+              <span class="product-tag">Mukena</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Mukena Ecoprint Motif Bunga</h3>
+              <p class="product-material">Atasan katun putih lembut bermotif bunga oranye dan dedaunan alami dengan tepi renda, dipadukan bawahan polos hijau lumut tua.</p>
+              <div class="product-footer">
+                <span class="product-price">Rp 450.000</span>
+                <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya%20tentang%20produk%20Mukena%20Ecoprint%20Motif%20Bunga" class="product-wa-link" target="_blank" rel="noopener noreferrer">
+                  Tanya via WA
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 7: Mukena Ecoprint Daun & Bunga -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="images/mukena-ecoprint-ruffle.png" alt="Foto Mukena Ecoprint Daun dan Bunga Noel Craft" class="product-img">
+              <span class="product-tag">Mukena</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-name">Mukena Ecoprint Daun &amp; Bunga</h3>
+              <p class="product-material">Setelan mukena atasan dan bawahan bermotif penuh daun hijau zaitun serta bunga tropis alami dengan aksen rimpel manis di bagian tepi.</p>
+              <div class="product-footer">
+                <span class="product-price">Rp 500.000</span>
+                <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya%20tentang%20produk%20Mukena%20Ecoprint%20Daun%20%26%20Bunga" class="product-wa-link" target="_blank" rel="noopener noreferrer">
+                  Tanya via WA
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. WORKSHOP & EDUKASI
+         ====================================================================== -->
+    <section class="section-spacing workshop-section" id="workshop">
+      <div class="container">
+        <div class="workshop-card">
+          <div class="workshop-content">
+            <span class="section-eyebrow">Berbagi Pengalaman</span>
+            <h2 class="workshop-title">Workshop & Edukasi Ecoprint</h2>
+            <p class="workshop-desc">
+              Selain memproduksi kerajinan, Noel Craft aktif menyelenggarakan kelas edukasi ecoprint. Kami mengajak sekolah, kelompok PKK, komunitas seni, maupun wisatawan untuk belajar teknik memindahkan warna dan jejak daun ke kain secara langsung.
+            </p>
+            <ul class="workshop-points">
+              <li class="workshop-point-item"><span>✓</span> Alat dan bahan sudah disediakan lengkap</li>
+              <li class="workshop-point-item"><span>✓</span> Langsung praktik teknik <em>pounding</em> (ketuk) &amp; <em>steaming</em> (kukus)</li>
+              <li class="workshop-point-item"><span>✓</span> Karya ecoprint hasil kreasi sendiri bisa dibawa pulang</li>
+            </ul>
+            <a href="https://wa.me/6285726340913?text=Permisi%20kak,%20saya%20mau%20bertanya-tanya%20tentang%20workshop%20ecoprint" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.502 2 2.012 6.485 2.012 12.008c0 1.95.56 3.771 1.528 5.313L2.008 22l4.82-1.493a9.96 9.96 0 0 0 5.203 1.503c5.529 0 10.02-4.485 10.02-10.002C22.051 6.485 17.56 2 12.031 2zm5.786 14.254c-.244.686-1.42 1.31-1.968 1.393-.522.08-1.189.114-1.921-.122-.447-.145-1.02-.337-1.763-.659-3.11-1.349-5.132-4.498-5.289-4.707-.153-.207-1.26-1.677-1.26-3.2 0-1.522.798-2.27 1.082-2.583.284-.313.621-.39.828-.39.208 0 .414.002.595.011.192.01.448-.073.7.534.26.626.887 2.164.965 2.322.078.158.13.344.025.553-.103.208-.156.338-.309.52-.154.182-.325.405-.464.544-.155.155-.316.323-.136.634.18.31.802 1.321 1.722 2.14 1.183 1.053 2.18 1.378 2.49 1.534.31.155.492.13.673-.078.181-.208.777-.905.984-1.216.207-.311.414-.26.699-.155.285.104 1.809.852 2.119 1.008.31.155.518.233.595.362.077.13.077.751-.167 1.437z"/>
+              </svg>
+              Tanya via WhatsApp
+            </a>
+          </div>
+
+          <div class="workshop-right">
+            <div class="workshop-img-box">
+              <img src="images/workshop-ecoprint.jpg" alt="Foto Kegiatan Workshop Ecoprint Noel Craft" class="workshop-img">
+            </div>
+            <aside class="workshop-side-note">
+              <strong>Terbuka untuk Rombongan & Privat</strong>
+              Lokasi pelatihan dapat diadakan di galeri kami di Kemutug Lor, Baturaden yang sejuk, maupun diundang langsung ke sekolah, kampus, atau instansi Anda di wilayah Banyumas dan sekitarnya.
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. TESTIMONI
+         ====================================================================== -->
+    <section class="section-spacing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Kata Mereka</span>
+          <h2 class="section-title">Cerita dari Pemilik Karya</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">★★★★★</div>
+            <p class="testimonial-text">
+              Hai Noel,, Thanks yaaa buat tas botol rajutnya, Btw aku suka banget,, kualitasnya luar biasa dan sangat cocok untuk dipakai olahraga. Sangat puas sama desainnya yang unik, Produknya sesuai ekspektasi aku banget! Lain kali aku pesen lagi ya hehehehe Makacii
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">AN</div>
+              <div>
+                <p class="author-name">Ainun Nur</p>
+                <p class="author-city">Testimoni Instagram • @noelcraft.official</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">★★★★★</div>
+            <p class="testimonial-text">
+              Produk nya keren euy
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">BL</div>
+              <div>
+                <p class="author-name">Bunda Lenny</p>
+                <p class="author-city">Local Guide • Ulasan Google Maps</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. KONTAK & SOSIAL MEDIA
+         ====================================================================== -->
+    <section class="section-spacing contact-section" id="kontak">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="section-eyebrow">Mari Terhubung</span>
+            <h2 class="section-title">Kunjungi Galeri Kami</h2>
+            <p style="color: var(--c-text-muted); margin-top: 0.5rem; font-size: 0.95rem;">
+              Kami menyambut hangat pemesanan pesanan khusus, suvenir pernikahan ramah lingkungan, maupun diskusi mengenai pelatihan ecoprint.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <div>
+                  <div class="contact-label">Alamat Workshop</div>
+                  <div class="contact-value">Desa Kemutug Lor, Baturaden, Purwokerto, Jawa Tengah</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <div>
+                  <div class="contact-label">WhatsApp (Pemesanan Cepat)</div>
+                  <div class="contact-value">
+                    <a href="https://wa.me/6285726340913" target="_blank" rel="noopener noreferrer">+62 857-2634-0913</a> (Siti Nurcahyani)
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="social-box">
+            <h3 class="social-title">Kanal Belanja & Media Sosial</h3>
+            <p class="social-sub">Ikuti proses kreatif kami di media sosial atau temukan etalase kami di marketplace kesayangan Anda.</p>
+            
+            <div class="social-links">
+              <a href="https://www.instagram.com/noelcraft.official/" class="social-link-item" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Instagram Noel Craft">
+                <span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                  Instagram
+                </span>
+                <span class="social-badge">@noelcraft.official</span>
+              </a>
+
+              <a href="https://web.facebook.com/p/Noel-Craft-100092201019234/?_rdc=1&_rdr#" class="social-link-item" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Facebook Noel Craft">
+                <span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                  Facebook
+                </span>
+                <span class="social-badge">Noel Craft</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-copy">
+        © 2026 Noel Craft. Seluruh Hak Cipta Dilindungi.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
